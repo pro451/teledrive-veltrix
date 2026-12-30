@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TeleVault — Your Telegram Drive by Veltrix Solutions</title><meta name="description" content="Google Drive-style file manager for your own Telegram account. No terminal, no server. Phone + OTP login, upload, folders, search, optional encryption."><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TeleVault — Your Telegram Drive by Veltrix Solutions</title><meta name="description" content="Google Drive-style file manager for your own Telegram. No terminal, no server. Phone + OTP login (1.9 GB parts) or BotFather bot mode (49 MB parts). Upload, folders, search, optional encryption."><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"></head><body>
 <div class="shell">
 <aside class="rail">
   <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div><b>TeleVault</b><small>by Veltrix Solutions</small></div><span class="beta">BETA</span></div>
@@ -24,16 +24,39 @@
   <div class="hero-copy">
     <p class="kicker">TELEGRAM AS YOUR DRIVE</p>
     <h1>Your files.<br>Your Telegram.<br><em>No terminal.</em></h1>
-    <p class="lede">A Drive-style home for the storage already in your Telegram account. Sign in with your phone and the one-time code Telegram sends you.</p>
-    <ol class="steps"><li><b>1</b> Get api_id + api_hash at <a href="https://my.telegram.org" target="_blank" rel="noopener">my.telegram.org</a></li><li><b>2</b> Enter phone → Telegram sends an OTP code</li><li><b>3</b> Type the code → your drive opens</li></ol>
+    <p class="lede">A Drive-style home for the storage already in your Telegram. Sign in with phone + OTP for big files, or send files to your own bot — no phone login.</p>
+    <ol class="steps"><li><b>1</b> OTP mode: api_id + api_hash at <a href="https://my.telegram.org" target="_blank" rel="noopener">my.telegram.org</a> → 1.9 GB parts</li><li><b>2</b> Bot mode: make a bot with <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> → files go to your bot chat</li><li><b>3</b> Upload — big files split and send one part at a time</li></ol>
   </div>
   <div class="card signin">
+    <div class="modetoggle" role="tablist" aria-label="Sign-in mode">
+      <button id="modeOtp" class="on" role="tab">📱 Phone + OTP<span>Recommended · 1.9 GB parts</span></button>
+      <button id="modeBot" role="tab">🤖 Bot mode<span>No phone login · 49 MB parts</span></button>
+    </div>
+    <div id="otpPanel">
     <h2>Sign in</h2><p class="sub">Keys + session stay only on this device.</p>
     <label>api_id<input id="apiId" inputmode="numeric" autocomplete="off" placeholder="1234567"></label>
     <label>api_hash<input id="apiHash" type="password" autocomplete="off" placeholder="your secret hash"></label>
     <label>Phone<input id="phone" type="tel" autocomplete="tel" placeholder="+974 …"></label>
     <button id="connect" class="smash big">Send OTP &amp; connect →</button>
-    <p class="fine">Telegram will message you a login code. Never share that code or your api_hash with anyone — including us.</p>
+    <p class="fine">Telegram will message you a login code. Never share that code or your api_hash with anyone — including us. Best for big files: parts up to 1.9 GB, full download back.</p>
+    </div>
+    <div id="botPanel" class="hidden">
+    <h2>Bot mode</h2><p class="sub">Files get sent to <b>your own bot</b>. Token stays only on this device.</p>
+    <ol class="botsteps">
+      <li>Open <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> → send <code>/newbot</code> → pick a name + username</li>
+      <li>Copy the bot token BotFather gives you, paste it below</li>
+      <li>Tap <b>Check bot</b>, open your bot, press <b>Start</b>, send it “hi”</li>
+      <li>Tap <b>Detect my chat</b> — TeleVault finds your chat_id itself</li>
+    </ol>
+    <label>Bot token<input id="botToken" type="password" autocomplete="off" placeholder="123456789:AA…"></label>
+    <button id="botCheck" class="chip wide">1 · Check bot</button>
+    <a id="botOpen" class="chip wide hidden" target="_blank" rel="noopener">2 · Open my bot → press Start, send “hi”</a>
+    <button id="botDetect" class="chip wide">3 · Detect my chat</button>
+    <label>chat_id <small>(auto-detected, or paste your own / channel -100…)</small><input id="botChatId" inputmode="numeric" autocomplete="off" placeholder="auto"></label>
+    <p id="botInfo" class="fine"></p>
+    <button id="botConnect" class="smash big">Connect bot drive →</button>
+    <p class="fine warnbox">⚠️ Honest Bot API limits: uploads max <b>50 MB per part</b> (TeleVault splits into 49 MB parts, one at a time — a 12 GB file = ~245 parts, slow). Downloads back through the bot max <b>20 MB per part</b> — bigger parts you download manually from the bot chat in Telegram. For big files use <b>Phone + OTP mode</b>. Never share your bot token — anyone with it controls your bot.</p>
+    </div>
   </div>
 </section>
 
@@ -50,7 +73,7 @@
     <span class="spacer"></span><small id="countText"></small>
   </div>
   <div id="folders" class="folders"></div>
-  <div id="drop"><b>Drop files here — even 12 GB</b><span>Big files split into 1.9 GB parts, uploaded one at a time in a queue. Interrupted? Re-add the same file and finished parts are skipped. Keep originals until upload finishes.</span><button id="uploadBtn" class="smash">⬆ Upload files</button><input id="fileInput" type="file" multiple hidden></div>
+  <div id="drop"><b id="dropTitle">Drop files here — even 12 GB</b><span id="dropText">Big files split into 1.9 GB parts, uploaded one at a time in a queue. Interrupted? Re-add the same file and finished parts are skipped. Keep originals until upload finishes.</span><button id="uploadBtn" class="smash">⬆ Upload files</button><input id="fileInput" type="file" multiple hidden></div>
   <progress id="progress" max="100" value="0"></progress>
   <div id="queue" class="queue hidden"><div class="qhead"><b>Upload queue</b><span id="qInfo"></span><button id="qPause" class="chip">Pause</button></div><div id="qItems"></div></div>
   <div id="files" class="grid"></div>

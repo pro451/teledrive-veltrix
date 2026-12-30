@@ -4,13 +4,26 @@ Use your own Telegram account as a file drive, **right in your browser. No termi
 
 Live: https://pro451.github.io/teledrive-veltrix/
 
-## How
+## How — two modes
+**Phone + OTP mode (recommended for big files)**
 1. Get `api_id` / `api_hash` from https://my.telegram.org → API development tools (your own app — never share the hash).
-2. Open the site, paste them, connect with your phone + code (2FA supported).
-3. Pick **Saved Messages** or create/select a **private channel**.
-4. Upload (drag & drop), folders, search, download, delete.
+2. Open the site, paste them, connect with your phone + OTP code (2FA supported).
+3. Pick **Saved Messages** or create/select a **private channel**. Parts up to 1.9 GB, full download back.
+
+**Bot mode (no phone login — files get sent to your own bot)**
+1. Open [@BotFather](https://t.me/BotFather) → `/newbot` → copy the bot token.
+2. Paste token in TeleVault → **Check bot** → open your bot → press **Start**, send “hi”.
+3. **Detect my chat** finds your `chat_id` via `getUpdates` (or paste a chat/channel id yourself).
+4. Upload — files are sent as documents to your bot chat, one part at a time.
+
+⚠️ **Honest Bot API limits:** uploads max **50 MB/part** (TeleVault splits into 49 MB parts sequentially; 12 GB ≈ 245 parts, slow), downloads back through the bot max **20 MB/part** (`getFile`) — bigger parts must be saved manually from the bot chat in Telegram. Bots also can't list chat history, so Bot mode keeps a file index in this browser's localStorage (clearing it loses the listing, not the files — forward a file to the bot to re-import it). Token stays only on your device; never share it.
 
 Keys + session stay only in your browser's localStorage and talk directly to Telegram. There is no Veltrix server.
+
+## v2.1 — Bot mode
+- UI toggle: Phone + OTP (recommended, 1.9 GB parts) vs Bot mode (BotFather token, Start bot, auto chat_id detect via getUpdates)
+- Bot uploads: sequential 49 MB `sendDocument` parts with progress, retry (incl. 429 retry_after), resume + local file index
+- Bot downloads via `getFile` for parts ≤20 MB; honest in-app message for bigger parts
 
 ## v2
 - Dark Google Drive-style UI (original): sidebar, search, grid/list, preview thumbnails, asymmetric sign-in hero
