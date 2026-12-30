@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TeleVault — Telegram Drive by Veltrix Solutions</title><meta name="description" content="Use your own Telegram account as a file drive, right in your browser. No terminal, no server. Upload, download, folders, optional encryption."><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="logo">🗄️</div><div><h1>TeleVault</h1><p>Telegram as your drive · by Veltrix Solutions</p></div><span class="beta">BETA</span></header>
+<div class="warn">⚠️ Beta — test with files you can afford to lose. This is <b>not a backup</b>. Keep irreplaceable files somewhere else too. Not affiliated with Telegram.</div>
+<main>
+<section id="login" class="screen card">
+<h2>Connect your Telegram</h2>
+<p>No terminal. No server. Your keys and session stay <b>only in this browser</b> (localStorage) and talk straight to Telegram.</p>
+<ol><li>Go to <a href="https://my.telegram.org" target="_blank" rel="noopener">my.telegram.org</a> → API development tools</li><li>Create an app, copy <code>api_id</code> + <code>api_hash</code></li><li>Paste below, tap Connect, enter the code Telegram sends you</li></ol>
+<label>api_id<input id="apiId" inputmode="numeric" placeholder="1234567"></label>
+<label>api_hash<input id="apiHash" type="password" placeholder="your secret hash"></label>
+<label>Phone<input id="phone" type="tel" placeholder="+974…"></label>
+<button id="connect" class="smash">Connect my drive →</button>
+<button id="logout" class="ghost">Forget saved login on this browser</button>
+</section>
+<section id="drive" class="screen hidden">
+<div class="bar"><select id="target" aria-label="Storage target"></select><button id="createChannel">+ Private channel</button><button id="refresh">↻ Refresh</button></div>
+<div class="bar"><input id="search" placeholder="Search files…"><button id="newFolder">+ Folder</button><label class="check"><input type="checkbox" id="encrypt"> 🔐 Encrypt before upload</label></div>
+<div id="folders"></div>
+<div id="drop"><b>Drop files here</b><span>Files over ~1.9 GB split into parts automatically and re-join on download. Big files use lots of browser memory — keep the original until upload finishes.</span><button id="uploadBtn" class="smash">⬆ Upload files</button><input id="fileInput" type="file" multiple hidden></div>
+<progress id="progress" max="100" value="0"></progress>
+<div id="files"></div>
+</section>
+<p id="status" role="status">Ready.</p>
+<div id="prompt" class="hidden"><div class="promptCard"><label id="promptLabel"></label><input id="promptInput"><button id="promptOk" class="smash">OK</button></div></div>
+</main>
+<footer>Original open-source build by Veltrix Solutions, inspired by the idea of Telegram-as-drive. No code or branding copied. Files live in your own Telegram account (Saved Messages or your private channel). Respect Telegram's terms — don't abuse storage.</footer>
+<script src="dist/bundle.js"></script></body></html>
