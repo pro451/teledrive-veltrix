@@ -12,6 +12,14 @@ Live: https://pro451.github.io/teledrive-veltrix/
 
 Keys + session stay only in your browser's localStorage and talk directly to Telegram. There is no Veltrix server.
 
+## v2
+- Dark Google Drive-style UI (original): sidebar, search, grid/list, preview thumbnails, asymmetric sign-in hero
+- Telegram OTP verification: 5-box code entry with paste/autofill, 2FA supported
+- **12 GB+ uploads**: split into 1.9 GB parts, queue uploads one file/part at a time, streamed in 512 KB chunks (low RAM), pause/resume, speed + ETA
+- **Resume**: interrupted? Re-add the same file — finished parts are skipped (job record in localStorage)
+- **Dedupe**: same name+size+folder already in drive, or already queued, is skipped
+- Android APK: native WebView wrapper (`android/`), file picker upload, downloads saved to Downloads folder
+
 ## Features
 - Browser login (phone code + 2FA), saved session on this browser only
 - Saved Messages or private channel storage, create channel in-app
@@ -24,7 +32,7 @@ Keys + session stay only in your browser's localStorage and talk directly to Tel
 - Big files use lots of browser memory (parts are buffered). Keep originals until upload finishes.
 - Listing reads the latest 500 messages in the target.
 - Not affiliated with Telegram. Respect Telegram's terms; abuse can get accounts limited/banned.
-- Original code by Veltrix Solutions, inspired by the Telegram-as-drive idea (e.g. Tele2Drive). No code or branding copied. Built on Teleproto (maintained GramJS fork).
+- Original code by Veltrix Solutions — no Tele2Drive code or branding copied. Reference/credit: [Tele2Drive](https://github.com/dimzfrantic/Tele2Drive) by dimzfrantic, an English fork of Xerife TeleDisco — **Created by Xerife Tech** (youtube.com/@xerifetech). Their license allows free use and studying the code to build your own copy with your own Telegram app key; it does not allow selling it or passing modified versions off as the original, so TeleVault keeps its own name, UI and codebase, and is free. Built on Teleproto (maintained GramJS fork, MIT).
 
 ## Dev
 `npm install && npm test && npm run build` — static site, deploy anywhere (GitHub Pages / Vercel).

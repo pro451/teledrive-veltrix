@@ -1,27 +1,70 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TeleVault — Telegram Drive by Veltrix Solutions</title><meta name="description" content="Use your own Telegram account as a file drive, right in your browser. No terminal, no server. Upload, download, folders, optional encryption."><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"></head><body>
-<header><div class="logo">🗄️</div><div><h1>TeleVault</h1><p>Telegram as your drive · by Veltrix Solutions</p></div><span class="beta">BETA</span></header>
-<div class="warn">⚠️ Beta — test with files you can afford to lose. This is <b>not a backup</b>. Keep irreplaceable files somewhere else too. Not affiliated with Telegram.</div>
-<main>
-<section id="login" class="screen card">
-<h2>Connect your Telegram</h2>
-<p>No terminal. No server. Your keys and session stay <b>only in this browser</b> (localStorage) and talk straight to Telegram.</p>
-<ol><li>Go to <a href="https://my.telegram.org" target="_blank" rel="noopener">my.telegram.org</a> → API development tools</li><li>Create an app, copy <code>api_id</code> + <code>api_hash</code></li><li>Paste below, tap Connect, enter the code Telegram sends you</li></ol>
-<label>api_id<input id="apiId" inputmode="numeric" placeholder="1234567"></label>
-<label>api_hash<input id="apiHash" type="password" placeholder="your secret hash"></label>
-<label>Phone<input id="phone" type="tel" placeholder="+974…"></label>
-<button id="connect" class="smash">Connect my drive →</button>
-<button id="logout" class="ghost">Forget saved login on this browser</button>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TeleVault — Your Telegram Drive by Veltrix Solutions</title><meta name="description" content="Google Drive-style file manager for your own Telegram account. No terminal, no server. Phone + OTP login, upload, folders, search, optional encryption."><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"></head><body>
+<div class="shell">
+<aside class="rail">
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div><b>TeleVault</b><small>by Veltrix Solutions</small></div><span class="beta">BETA</span></div>
+  <button id="newBtn" class="smash">＋ New</button>
+  <nav>
+    <button class="nav on" data-nav="drive">▦&ensp;My Drive</button>
+    <button class="nav" data-nav="recent">◷&ensp;Recent</button>
+    <button class="nav" data-nav="shared">⛉&ensp;Private channels</button>
+  </nav>
+  <div class="storage"><div class="meter"><i id="meterFill"></i></div><p id="storageText">Storage lives in your Telegram</p><small>Saved Messages or a private channel. No Veltrix server.</small></div>
+  <a class="apk" href="https://github.com/pro451/teledrive-veltrix/releases" target="_blank" rel="noopener">⬇ Android APK</a>
+  <button id="logout" class="ghost">Forget saved login</button>
+</aside>
+<div class="stage">
+<header class="topbar">
+  <label class="searchbox">⌕<input id="search" placeholder="Search in TeleVault" aria-label="Search files"></label>
+  <div class="viewtoggle" role="group" aria-label="View"><button id="viewGrid" class="on" title="Grid view">▦</button><button id="viewList" title="List view">☰</button></div>
+  <span class="avatar" title="Your Telegram account">T</span>
+</header>
+<div class="warn">Beta — test with files you can afford to lose. <b>Not a backup.</b> Not affiliated with Telegram or Google.</div>
+
+<section id="login" class="screen hero">
+  <div class="hero-copy">
+    <p class="kicker">TELEGRAM AS YOUR DRIVE</p>
+    <h1>Your files.<br>Your Telegram.<br><em>No terminal.</em></h1>
+    <p class="lede">A Drive-style home for the storage already in your Telegram account. Sign in with your phone and the one-time code Telegram sends you.</p>
+    <ol class="steps"><li><b>1</b> Get api_id + api_hash at <a href="https://my.telegram.org" target="_blank" rel="noopener">my.telegram.org</a></li><li><b>2</b> Enter phone → Telegram sends an OTP code</li><li><b>3</b> Type the code → your drive opens</li></ol>
+  </div>
+  <div class="card signin">
+    <h2>Sign in</h2><p class="sub">Keys + session stay only on this device.</p>
+    <label>api_id<input id="apiId" inputmode="numeric" autocomplete="off" placeholder="1234567"></label>
+    <label>api_hash<input id="apiHash" type="password" autocomplete="off" placeholder="your secret hash"></label>
+    <label>Phone<input id="phone" type="tel" autocomplete="tel" placeholder="+974 …"></label>
+    <button id="connect" class="smash big">Send OTP &amp; connect →</button>
+    <p class="fine">Telegram will message you a login code. Never share that code or your api_hash with anyone — including us.</p>
+  </div>
 </section>
+
 <section id="drive" class="screen hidden">
-<div class="bar"><select id="target" aria-label="Storage target"></select><button id="createChannel">+ Private channel</button><button id="refresh">↻ Refresh</button></div>
-<div class="bar"><input id="search" placeholder="Search files…"><button id="newFolder">+ Folder</button><label class="check"><input type="checkbox" id="encrypt"> 🔐 Encrypt before upload</label></div>
-<div id="folders"></div>
-<div id="drop"><b>Drop files here</b><span>Files over ~1.9 GB split into parts automatically and re-join on download. Big files use lots of browser memory — keep the original until upload finishes.</span><button id="uploadBtn" class="smash">⬆ Upload files</button><input id="fileInput" type="file" multiple hidden></div>
-<progress id="progress" max="100" value="0"></progress>
-<div id="files"></div>
+  <div class="crumb"><b id="crumbTitle">My Drive</b><span id="crumbPath">/</span>
+    <span class="spacer"></span>
+    <select id="target" aria-label="Storage target"></select>
+    <button id="createChannel" class="chip">+ Private channel</button>
+    <button id="refresh" class="chip" title="Refresh">↻</button>
+  </div>
+  <div class="toolbar">
+    <button id="newFolder" class="chip">＋ Folder</button>
+    <label class="check"><input type="checkbox" id="encrypt"> Encrypt before upload</label>
+    <span class="spacer"></span><small id="countText"></small>
+  </div>
+  <div id="folders" class="folders"></div>
+  <div id="drop"><b>Drop files here — even 12 GB</b><span>Big files split into 1.9 GB parts, uploaded one at a time in a queue. Interrupted? Re-add the same file and finished parts are skipped. Keep originals until upload finishes.</span><button id="uploadBtn" class="smash">⬆ Upload files</button><input id="fileInput" type="file" multiple hidden></div>
+  <progress id="progress" max="100" value="0"></progress>
+  <div id="queue" class="queue hidden"><div class="qhead"><b>Upload queue</b><span id="qInfo"></span><button id="qPause" class="chip">Pause</button></div><div id="qItems"></div></div>
+  <div id="files" class="grid"></div>
 </section>
 <p id="status" role="status">Ready.</p>
-<div id="prompt" class="hidden"><div class="promptCard"><label id="promptLabel"></label><input id="promptInput"><button id="promptOk" class="smash">OK</button></div></div>
-</main>
-<footer>Original open-source build by Veltrix Solutions, inspired by the idea of Telegram-as-drive. No code or branding copied. Files live in your own Telegram account (Saved Messages or your private channel). Respect Telegram's terms — don't abuse storage.</footer>
+<footer>Original build by Veltrix Solutions. Inspired by <a href="https://github.com/dimzfrantic/Tele2Drive" target="_blank" rel="noopener">Tele2Drive</a> — Created by Xerife Tech. No code/branding copied. Files live in your own Telegram account. Respect Telegram's terms.</footer>
+</div></div>
+
+<div id="prompt" class="hidden" role="dialog" aria-modal="true"><div class="promptCard">
+  <p class="kicker" id="promptKicker">TELEGRAM VERIFICATION</p>
+  <label id="promptLabel"></label>
+  <div id="otpBoxes" class="hidden"><input maxlength="1" inputmode="numeric" autocomplete="one-time-code"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div>
+  <input id="promptInput">
+  <p class="fine" id="promptHint"></p>
+  <button id="promptOk" class="smash big">Verify →</button>
+</div></div>
 <script src="dist/bundle.js"></script></body></html>
