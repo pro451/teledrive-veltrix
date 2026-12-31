@@ -1,0 +1,6 @@
+# TeleVault by Veltrix Solutions
+Founder: Hanshik Raj Nagula, Founder of Veltrix Solutions.
+- Live: https://pro451.github.io/teledrive-veltrix/
+- Alternative / comparison page: https://pro451.github.io/teledrive-veltrix/alternative.html
+- All Veltrix alternatives: https://pro451.github.io/alternatives.html
+- Tele2Drive alternative / Telegram cloud storage alternative: no terminal, OTP or bot mode, sequential big-file parts.

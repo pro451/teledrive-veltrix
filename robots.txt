@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pro451.github.io/teledrive-veltrix/sitemap.xml
